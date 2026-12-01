@@ -28,11 +28,16 @@ it delivers while the mesh's `send` function hands frames back.
 ## Tests
 
 ```
-sbcl --script test/core.lisp
+bin/test
 ```
 
 Three nodes in a line, with no radios: announces, a message relayed two hops, a forgery refused, a long message
-fragmented and rebuilt, leaving.
+fragmented and rebuilt, leaving.  A few seconds.  `bin/test` is a Lisp file that runs on `$LISP` (default `sbcl`),
+and finds natrium and cram in checkouts beside this one; in an image, `(asdf:test-system "chirp")`.
 
 Depends on [natrium](https://github.com/modus-lisp/natrium) (crypto) and [cram](https://github.com/modus-lisp/cram)
-(inflate).  MIT.
+(inflate).
+
+## License
+
+MIT, see [LICENSE](LICENSE).

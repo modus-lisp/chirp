@@ -9,7 +9,14 @@
                 :components ((:file "package")
                              (:file "packet")
                              (:file "identity")
-                             (:file "mesh")))))
+                             (:file "mesh"))))
+  :in-order-to ((test-op (test-op "chirp/test"))))
+
+;; the tests (bin/test): three nodes in a line, no radios.  test/core.lisp is a script in
+;; the chirp package, LOADed as it is; it signals an error on a failure.
+(defsystem "chirp/test"
+  :depends-on ("chirp")
+  :perform (test-op (o c) (load (system-relative-pathname "chirp" "test/core.lisp"))))
 
 ;; the chat on the phone: native screens over kiln-native (vessel's ios-native.lisp, loaded by the world first)
 (defsystem "chirp/app"

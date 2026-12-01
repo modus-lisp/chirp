@@ -1,10 +1,10 @@
-;;;; test/core.lisp -- sbcl --script test/core.lisp
+;;;; test/core.lisp -- chirp's tests: bin/test, which LOADs this into the image.
+;;;; ASDF has to find chirp, natrium and cram first; bin/test points it at the checkouts
+;;;; beside this one.  A failure signals an error.
 (require :asdf)
-(defvar *root* "/Users/vinnyfiano/workspace/modus-lisp/")
-(dolist (r '("natrium" "cram" "chirp")) (push (concatenate 'string *root* r "/") asdf:*central-registry*))
 (let ((*standard-output* (make-broadcast-stream))) (asdf:load-system "chirp"))
 (in-package #:chirp)
-(defvar *fails* 0)
+(defparameter *fails* 0)
 (defun ok (name p) (format t "~&  ~:[FAIL~;ok  ~] ~a~%" p name) (unless p (incf *fails*)))
 
 ;; ---- packets ----
@@ -43,7 +43,7 @@
   (ok "UTF-8 both ways" (equal (from-utf8 (utf8 "héllo ✨ 🚲")) "héllo ✨ 🚲")))
 
 ;; ---- three nodes in a line: A - B - C ----
-(defvar *wire* '())                                     ; frames in flight: (to-node from-link frame)
+(defparameter *wire* '())                                     ; frames in flight: (to-node from-link frame)
 (defun node (name links)
   "A node whose links are (link . other-node-name) pairs."
   (let ((m nil))
@@ -53,10 +53,10 @@
                                      when (and (or (null link) (eql l link)) (not (eql l except)))
                                        do (setf *wire* (append *wire* (list (list to l frame))))))))
     m))
-(defvar *a* (node "alice" '((1 . :b))))
-(defvar *b* (node "bob" '((1 . :a) (2 . :c))))
-(defvar *c* (node "carol" '((2 . :b))))
-(defvar *events* '())
+(defparameter *a* (node "alice" '((1 . :b))))
+(defparameter *b* (node "bob" '((1 . :a) (2 . :c))))
+(defparameter *c* (node "carol" '((2 . :b))))
+(defparameter *events* '())
 (defun deliver ()
   (loop while *wire*
         do (destructuring-bind (to link frame) (pop *wire*)
@@ -97,3 +97,4 @@
 (let ((f (encode-packet (mesh-leave-frame *c*)))) (%emit *c* f) (deliver))
 (ok "C's leave: A and B forget it" (= 2 (count :leave *events* :key #'second)))
 (format t "~&~:[ALL OK~;~:*~D FAILED~]~%" (and (plusp *fails*) *fails*))
+(when (plusp *fails*) (error "chirp: ~d failed" *fails*))
