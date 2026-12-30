@@ -100,12 +100,12 @@
         ((<= #xa0 ks #xff) (code-char ks))
         ((<= #x1000000 ks #x110ffff) (code-char (- ks #x1000000)))))
 
-(defparameter +ink+ #xe6ebf2)
-(defparameter +dim+ #xa3aab4)
-(defparameter +paper+ #x21262d)
-(defparameter +bar+ #x282e35)
-(defparameter +mine+ #xf0b429)
-(defparameter +them+ #x58a6ff)
+(define-symbol-macro +ink+ (glass:look :ink))
+(define-symbol-macro +dim+ (glass:look :dim))
+(define-symbol-macro +paper+ (glass:look :paper))
+(define-symbol-macro +bar+ (glass:look :row))
+(define-symbol-macro +mine+ (glass:look :warm))
+(define-symbol-macro +them+ (glass:look-series 0))
 
 (defun bitchat-app (fb)
   "The chat in FB: the radio on, this machine announced to whoever is in range.  glass.wm's app
@@ -230,7 +230,7 @@
                  (let ((r (cond ((null radio) (or why "no radio"))
                                 (radio-on "radio on") (t "radio off"))))
                    (glass:fb-text fb (- w margin (glass:text-width r :size 13)) 8 r :size 13
-                                  :color (if radio-on #x3fb950 +dim+)))
+                                  :color (if radio-on (glass:look :good) +dim+)))
                  ;; the rows, newest at the bottom, as many as fit
                  (let ((y bottom) (inner (- w (* 2 margin))))
                    (case view
