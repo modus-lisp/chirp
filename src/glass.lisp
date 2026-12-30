@@ -101,9 +101,9 @@
         ((<= #x1000000 ks #x110ffff) (code-char (- ks #x1000000)))))
 
 (defparameter +ink+ #xe6ebf2)
-(defparameter +dim+ #x8b949e)
-(defparameter +paper+ #x10141a)
-(defparameter +bar+ #x1b2129)
+(defparameter +dim+ #xa3aab4)
+(defparameter +paper+ #x21262d)
+(defparameter +bar+ #x282e35)
 (defparameter +mine+ #xf0b429)
 (defparameter +them+ #x58a6ff)
 
